@@ -41,11 +41,11 @@ export default function App() {
   return(
     <main className={[
       "grid min-h-screen min-w-80 place-items-center",
-      "bg-white px-5 py-12 text-black"
+      "bg-[#f6f4ef] px-5 py-12 text-black"
     ].join(" ")}>
       <section className={[
         "w-full max-w-[680px] overflow-hidden rounded-3xl",
-        "border border-[#2751f0]/8 bg-white"
+        "border border-[#2751f0]/8 bg-white shadow-xl"
       ].join(" ")}>
         <header className={[
           "bg-[#415f4f] px-10 pt-11 pb-8 text-white"
@@ -95,7 +95,10 @@ export default function App() {
             >{storageError}</p>
           )}
 
-          <div className="flex items-center justify-between gap-4 px-[42px]">
+          <div className={[
+            "flex items-center justify-between gap-4 px-[42px]",
+            "border-b border-b-[#ece9e1] pb-4"
+          ].join(" ")}>
             <div className="gap-1 flex rounded-lg p-1 bg-[#f1efe9]">
               {filters.map(({ value, label }) => 
                 <button
@@ -119,17 +122,21 @@ export default function App() {
               ? (
                 <ul className="m-0 grid list-none gap-px p-0">
                   {visibleTodos.map((todo) => (
-                    <li className="flex min-h-16 items-center gap-3 px-[42px]">
+                    <li className="flex min-h-16 items-center gap-3 px-[42px] border-b border-b-[#ece9e1]">
                       <label className="flex min-w-0 flex-1 cursor-point items-center gap-3">
                         <input 
                           type="checkbox" 
-                          className=""
+                          className="peer sr-only"
+                          checked ={todo.completed}
+                          onChange={() => toggleTodo(todo.id)}
                         />
 
                         <span className={
                           [
                             "grid size-[23px] shrink-0 place-items-center rounded-full",
-                            "border-2 border-[#c9c5bb] text-xs font-bold"
+                            "border-2 border-[#c9c5bb] text-xs font-bold",
+                            "peer-checked:bg-[#547543] peer-checked:text-white peer-checked:border-[#547543]",
+                            "text-transparent"
                           ].join(" ")
                         }>*</span>
                         <span 
@@ -144,9 +151,23 @@ export default function App() {
                   ))}
                 </ul>
               ) : (
-                <p className="px=[42px] py-5">Задачи отсутствуют</p>
+                <p className="px-[42px] py-14 text-center text-[#918d84] m-0">Задачи отсутствуют</p>
               )
           }
+      <footer className={[
+        "flex min-h-[66px] items-center justify-between gap-5 px-[42px] py-4",
+      "text-xs text-{#8b877e]"
+        ].join("")}>
+        <span>выполнено: {completedCount}</span>
+
+        <button className={[
+          "cursor-pointer bg-transparent py-1.25 font-semibolt text-[#a4553e]"
+        ].join(" ")}
+        type="button"
+        onClick={clearCompleted}>
+          Очистить выполнение
+        </button>
+        </footer>
 
       </section>
     </main>

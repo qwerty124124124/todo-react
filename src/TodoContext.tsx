@@ -27,7 +27,7 @@ type TodoContextValue = {
     addTodo: (title: string) => void;
     toggleTodo: (title: string) => void;
     deleteTodo: (title: string) => void;
-    clearCompleted: (title: string) => void;
+    clearCompleted: () => void;
 };
 
 const TodoContext = createContext<TodoContextValue | null>(null);
